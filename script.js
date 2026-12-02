@@ -417,12 +417,12 @@ const practices = {
       "id": "overview",
       "label": "The internship",
       "title": "Swords of Legends",
-      "subtitle": "Combat features, shop data fixes, and progression UI prototypes.",
+      "subtitle": "Combat features, shop data fixes, and UI prototypes.",
       "summaryLabel": "Work, learning & collaboration",
       "skills": [
         {
-          "title": "Combat, shop & character systems",
-          "description": "Attack data, slot-specific shop previews, and character progression.",
+          "title": "Combat & shop systems",
+          "description": "Attack data, equipment previews, and UI prototypes.",
           "chapter": "systems"
         },
         {
@@ -445,7 +445,7 @@ const practices = {
       {
         "id": "systems",
         "label": "Systems work",
-        "title": "Combat, shop & character systems",
+        "title": "Combat & shop systems",
         "systemGroups": [
           {
             "title": "Combat system",
@@ -461,18 +461,10 @@ const practices = {
           {
             "title": "Shop system",
             "learning": [
-              "I traced a data mismatch: runtime equipment records have a slot field that static item records lack."
+              "I learned to trace where data comes from and what it represents in context. The preview needed a slot field found only in runtime equipment records. I compared the two record structures and mapped the static item data to the format the preview needed."
             ],
             "work": [
-              {"title":"Fixed slot-specific equipment previews","detail":"Converted static item data into the runtime format the preview expects."}
-            ]
-          },
-          {
-            "title": "Character system",
-            "learning": [
-              "I studied how allocating points changes character attributes."
-            ],
-            "work": [
+              {"title":"Fixed slot-specific equipment previews"},
               {"title":"Built UI prototypes for artifact upgrades and ability details"}
             ]
           }
