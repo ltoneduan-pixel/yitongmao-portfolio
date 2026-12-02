@@ -421,7 +421,7 @@ const practices = {
       "summaryLabel": "Work, learning & collaboration",
       "skills": [
         {
-          "title": "Combat & shop systems",
+          "title": "Work I delivered",
           "description": "Attack data, equipment previews, and UI prototypes.",
           "chapter": "systems"
         },
@@ -444,13 +444,14 @@ const practices = {
     "sections": [
       {
         "id": "systems",
-        "label": "Systems work",
-        "title": "Combat & shop systems",
+        "label": "Work delivered",
+        "title": "Work I delivered",
         "systemGroups": [
           {
             "title": "Combat system",
             "learning": [
-              "I traced player and enemy actions from **behaviour** into two attack paths. Melee reads **atk_param** and checks both combatants’ states before **atk** drives the animation. Ranged reads **bullet** for appearance, particles, and child projectiles, then uses the same **atk** flow."
+              "I traced player and enemy actions from **behaviour** into two attack paths. Melee reads **atk_param** and checks both combatants’ states before **atk** drives the animation. Ranged reads **bullet** for appearance, particles, and child projectiles, then uses the same **atk** flow.",
+              "I learned to use **animation notify windows** on both enemies and the player to determine when hits deal damage and when precise defense can register."
             ],
             "work": [
               {"title":"Designed a hit-reaction tool for QA","detail":"Repeatable tests in place, quick firing loops, and camera switching."},
