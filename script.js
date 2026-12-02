@@ -28,7 +28,7 @@ const projects = {
     source:'https://www.figma.com/design/xsrGiiljb15n4H3PuFoPfl/Daily-Project?node-id=382-2',videos:[{label:'Watch gameplay',url:'https://youtu.be/Tc4N4wF7ZCo'}],
     film:{poster:null,preview:null},
     chapterAliases:{film:'overview',intention:'exploration',reflection:'implementation',responsibilities:'exploration',collaboration:'implementation'},
-    openingMediaGroups:[{id:'CL-00',title:'Gameplay overview',hint:'Select the frame to watch the gameplay video.',format:'Gameplay video',ratio:'16 / 9',items:[{image:'cardiac-level.png',video:null,imageAlt:'Annotated level overview for Cardiac Lock',caption:'Cardiac Lock — gameplay overview. Select to watch.'}]}],
+    openingMediaGroups:[{id:'CL-00',title:'Project cover',format:'Title screen',ratio:'610 / 338',items:[{image:'cardiac-cover.png',video:null,imageAlt:'Cardiac Lock title screen with a robot in a dim hospital corridor',caption:'Cardiac Lock title screen. Select to watch gameplay.'}]}],
     sections:[
       {id:'exploration',label:'Responsibilities',title:'My responsibilities.',paragraphs:[
         'During the two-month team project, I was responsible for level design, progress management and selected gameplay implementations.'

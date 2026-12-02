@@ -138,8 +138,8 @@
         contribution:'I built VR cooking interactions and used ERDs to connect food, recipes, and tasks, separating stored configuration from runtime cooking state.'
       },
       cardiac: {
-        image:'cardiac-level.png', width:748, height:299,
-        alt:'The connected hospital spaces in Cardiac Lock',
+        image:'cardiac-cover.png', width:610, height:338,
+        alt:'Cardiac Lock title screen with a robot in a dim hospital corridor',
         summary:'A surgeon trapped in their memories searches for two keys before an explosion.',
         contribution:'I coordinated schedules and task handoffs across a two-month collaboration while designing connected levels. Visible goals, loops, and shortcuts guide the player; the Respawn Hall joins the team’s separate spaces.'
       },
