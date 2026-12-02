@@ -146,9 +146,11 @@
           <p class="gujian-eyebrow">Systems design internship</p>
           <h1 id="case-title" tabindex="-1">${escape(project.overview.title)}</h1>
           <p>${escape(project.overview.subtitle)}</p>
-          <button type="button" class="gujian-gallery-link" data-gujian-gallery>View screenshots</button>
+          <a class="gujian-steam-link" href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer">View Steam page</a>
         </header>
-        ${media(project.publicScreens[0].image, project.publicScreens[0].caption, true)}
+        <a class="gujian-cover-link" href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(project.team)} on Steam (opens in a new tab)">
+          <img src="assets/${escape(project.publicScreens[0].image)}" alt="${escape(project.publicScreens[0].caption)}" width="1600" height="900">
+        </a>
       </div>
       ${practiceIdentity()}
       <section class="gujian-skill-summary" aria-labelledby="gujian-skills-title">
@@ -157,7 +159,7 @@
       </section>
       <section class="gujian-gallery" aria-labelledby="gujian-gallery-title">
         <header class="gujian-gallery-heading">
-          <h2 id="gujian-gallery-title" tabindex="-1">Official game screenshots</h2>
+          <h2 id="gujian-gallery-title">Official game screenshots</h2>
           <a href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer">Aurogon Shanghai on Steam</a>
         </header>
         <div class="gujian-gallery-grid">${project.publicScreens.slice(1).map(shot =>
@@ -236,12 +238,6 @@
     let restoreFrame = 0;
     const controller = new AbortController();
     const signal = controller.signal;
-    root.querySelector('[data-gujian-gallery]')?.addEventListener('click', () => {
-      const heading = root.querySelector('#gujian-gallery-title');
-      cancelRestore();
-      heading.scrollIntoView({ block: 'start', behavior: 'instant' });
-      heading.focus({ preventScroll: true });
-    }, { signal });
     const stopFilm = bindFilmPreview(root.querySelector('a.film-preview'), project, signal);
     const localMedia = !practice ? window.PortfolioMedia.bind(root, { signal }) : null;
     const stopVideos = () => { stopFilm(); localMedia?.pauseAll(); };

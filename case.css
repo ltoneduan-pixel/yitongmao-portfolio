@@ -41,10 +41,10 @@
 .gujian-eyebrow { font-size: .875rem; color: #e5b98b; margin-bottom: 14px; }
 .case-project-internship .gujian-introduction h1 { font: 400 clamp(2.25rem,4.3vw,4.25rem)/1.02 var(--serif); letter-spacing: -.025em; }
 .gujian-introduction>p:not(.gujian-eyebrow) { color: #eadcc6; font-size: 1rem; line-height: 1.6; margin-top: 16px; }
-.gujian-gallery-link { padding: 0; min-height: 44px; margin-top: 8px; background: none; color: #f3cf9d; font-size: .875rem; text-decoration: underline; text-underline-offset: .22em; }
-.gujian-gallery-link:hover { color: #fff4e4; }
-.gujian-cover>.media-button { height: 100%; border-radius: 0 5px 5px 0; }
-.gujian-cover>.media-button img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
+.gujian-steam-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: #f3cf9d; font-size: .875rem; text-decoration: underline; text-underline-offset: .22em; }
+.gujian-steam-link:hover { color: #fff4e4; }
+.gujian-cover-link { display: block; height: 100%; border-radius: 0 5px 5px 0; }
+.gujian-cover-link img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
 .case-project-internship .gujian-skill-summary h2,.case-project-internship .gujian-gallery h2 { font: 400 clamp(1.6rem,3vw,2.25rem)/1.15 var(--serif); letter-spacing: -.015em; }
 .gujian-skill-summary ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; padding: 0; margin: 14px 0 0; }
 .gujian-skill-summary a { display: block; height: 100%; padding: 17px; background: #fcf7eb; border: 1px solid var(--practice-line); border-radius: 4px; }
@@ -53,13 +53,12 @@
 .gujian-skill-summary li p { color: var(--practice-muted); font-size: 1rem; line-height: 1.55; margin-top: 9px; }
 .gujian-gallery { border-top: 1px solid var(--practice-line); padding-top: 22px; }
 .gujian-gallery-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 14px; }
-.gujian-gallery-heading h2 { scroll-margin-top: 16px; }
 .gujian-gallery-heading a { color: var(--practice-accent); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
 .gujian-gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
 .gujian-gallery-grid .media-button { border-radius: 4px; background: #261f19; }
 .gujian-gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
-.gujian-cover .expand-icon,.gujian-gallery .expand-icon { opacity: 1; }
-.gujian-cover .media-button:focus-visible,.gujian-gallery .media-button:focus-visible { outline: 3px solid var(--practice-accent); outline-offset: 3px; }
+.gujian-gallery .expand-icon { opacity: 1; }
+.gujian-steam-link:focus-visible,.gujian-cover-link:focus-visible,.gujian-gallery .media-button:focus-visible { outline: 3px solid var(--practice-accent); outline-offset: 3px; }
 .gujian-confidentiality { grid-column: 1/-1; border-top: 1px solid var(--practice-line); padding-top: 15px; display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 25px; align-items: baseline; }
 .gujian-confidentiality .skill-section-label { color: var(--practice-accent); margin: 0; }
 .gujian-confidentiality>p:last-child { font-size: 12px; color: var(--practice-ink); line-height: 1.65; max-width: 760px; }
@@ -162,7 +161,7 @@
   .skill-research .media-button img { height: 340px; }
   .case-project-internship .chapter-shell.gujian-overview { width: calc(100% - 32px); padding: 18px 0 30px; gap: 24px; }
   .gujian-cover,.gujian-skill-summary ul { grid-template-columns: minmax(0,1fr); }
-  .gujian-cover>.media-button { border-radius: 0 0 5px 5px; }
+  .gujian-cover-link { border-radius: 0 0 5px 5px; }
   .gujian-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .gujian-confidentiality { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .gujian-confidentiality>p:last-child { font-size: 13px; }

@@ -398,6 +398,11 @@ const practices = {
     "steamUrl": "https://store.steampowered.com/app/4729320/",
     "officialWebsite": "https://www.swordsoflegends.com/",
     "publicArt": "practice/swords-of-legends-steam-header.jpg",
+    "cardPreview": {
+      "steamVideoUrl": "https://video.fastly.steamstatic.com/store_trailers/4729320/44199634/0fdbe3b5ac6fb8dcda2bcdf4731d8e33dfee6271/1780700214/microtrailer.mp4",
+      "ratio": "460 / 215",
+      "hoverOnly": true
+    },
     "publicScreens": [
       {"image":"practice/gujian-burning-road.webp","caption":"Swordsmen approach a towering creature on a burning road."},
       {"image":"practice/gujian-bamboo-duel.webp","caption":"A swordsman faces a floating opponent in a bamboo forest."},

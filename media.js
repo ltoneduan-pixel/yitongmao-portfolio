@@ -16,27 +16,31 @@
   function toggleMarkup(label) {
     return '<button class="portfolio-media-loop-toggle is-paused" type="button" data-media-toggle data-media-label="' + escape(label) + '" aria-label="Play ' + escape(label) + '" aria-pressed="false"><svg class="media-icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z" fill="currentColor"/></svg><svg class="media-icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h4v12H5zm6 0h4v12h-4z" fill="currentColor"/></svg></button>';
   }
-  function videoMarkup(video, { image, alt, loop = false, card = false } = {}) {
-    const url = escape(asset(video));
+  function videoMarkup(source, { image, alt, loop = false, card = false, hoverOnly = false } = {}) {
+    const url = escape(source);
     return '<video class="portfolio-media-video' + (loop ? ' portfolio-media-loop' : '') + '" data-local-video' +
       (loop ? ' data-loop-video muted data-video-src="' + url + '"' : ' controls') + (card ? ' data-card-video' : '') +
+      (hoverOnly ? ' data-hover-preview' : '') +
       ' playsinline loop preload="' + (loop ? 'none' : 'metadata') + '"' +
       (image ? ' poster="' + escape(asset(image)) + '"' : '') + ' aria-label="' + escape(alt) + '">' +
-      (loop ? '' : '<source src="' + url + '" type="' + (/\.webm$/i.test(video) ? 'video/webm' : 'video/mp4') + '">') +
+      (loop ? '' : '<source src="' + url + '" type="' + (/\.webm$/i.test(source) ? 'video/webm' : 'video/mp4') + '">') +
       'Your browser cannot play this video.</video>';
   }
   // Ordinary cards and the Jam timeline share this optional preview. The
   // control is a sibling of the project link, never a button inside a link.
   function cardMedia(project, { image, alt, href, className = '', width, height, linkId } = {}) {
     const poster = localFile(image);
-    const video = videoFile(project.cardPreview?.video);
+    const preview = project.cardPreview;
+    const localVideo = videoFile(preview?.video);
+    const steamVideo = /^https:\/\/video\.fastly\.steamstatic\.com\/store_trailers\/[^?#]+\.mp4$/.test(preview?.steamVideoUrl || '') ? preview.steamVideoUrl : null;
+    const source = localVideo ? asset(localVideo) : steamVideo;
     const title = project.team || project.title;
-    return '<div class="portfolio-card-media ' + escape(className) + (video ? ' has-video-preview' : '') + '" data-media-frame' +
-      (video ? ' style="--preview-ratio:' + ratioFor(project.cardPreview.ratio) + '"' : '') + '>' +
+    return '<div class="portfolio-card-media ' + escape(className) + (source ? ' has-video-preview' : '') + '" data-media-frame' +
+      (source ? ' style="--preview-ratio:' + ratioFor(preview.ratio) + '"' : '') + '>' +
       '<a class="card-media-link"' + (linkId ? ' id="' + escape(linkId) + '"' : '') + ' href="' + escape(href) + '" aria-label="Explore ' + escape(title) + '">' +
       (poster ? '<img data-preview-poster src="' + escape(asset(poster)) + '" alt="' + escape(alt || title) + '"' + (width && height ? ' width="' + Number(width) + '" height="' + Number(height) + '"' : '') + ' loading="lazy">' : '') +
-      (video ? videoMarkup(video, { image: poster, alt: title + ' gameplay preview', loop: true, card: true }) : '') + '</a>' +
-      (video ? toggleMarkup('preview of ' + title) + '<p class="card-preview-error" role="status" hidden>Preview unavailable. You can still explore the project.</p>' : '') + '</div>';
+      (source ? videoMarkup(source, { image: poster, alt: title + ' gameplay preview', loop: true, card: true, hoverOnly:preview.hoverOnly }) : '') + '</a>' +
+      (source ? toggleMarkup('preview of ' + title) + '<p class="card-preview-error" role="status" hidden>Preview unavailable. You can still explore the project.</p>' : '') + '</div>';
   }
 
   function imageSwap(item, image, alt, eager, media) {
@@ -94,7 +98,7 @@
         let content;
         if (video) {
           const url = escape(asset(video));
-          content = videoMarkup(video, { image, alt, loop }) + (loop ? toggleMarkup('animation') : '') + '<div class="portfolio-media-error" role="status" hidden><p>This video could not be loaded.</p><button type="button" data-media-retry>Retry video</button><a href="' + url + '" target="_blank" rel="noopener noreferrer">Open video</a></div>';
+          content = videoMarkup(asset(video), { image, alt, loop }) + (loop ? toggleMarkup('animation') : '') + '<div class="portfolio-media-error" role="status" hidden><p>This video could not be loaded.</p><button type="button" data-media-retry>Retry video</button><a href="' + url + '" target="_blank" rel="noopener noreferrer">Open video</a></div>';
         } else if (image) content = imageSwap(item, image, alt, eager, media);
         else content = `<div lang="${escape(item.labelLang || 'en')}"><p class="jam-media-slot-label">${escape(item.label || 'Evidence image pending')}</p>${guidance(item, group)}</div>`;
         if (ready && item.label) content += `<span class="jam-media-item-label" lang="${escape(item.labelLang || 'en')}">${escape(item.label)}</span>`;
@@ -132,7 +136,8 @@
     const states = videos.filter(video => video.hasAttribute('data-loop-video')).map(video => {
       const frame = video.closest('[data-media-frame],.jam-media-frame');
       const card = video.hasAttribute('data-card-video');
-      return { video, frame, card, target: card ? frame.closest('[data-work]') || frame : frame,
+      const hoverOnly = video.hasAttribute('data-hover-preview');
+      return { video, frame, card, hoverOnly, target: card && !hoverOnly ? frame.closest('[data-work]') || frame : frame,
         toggle: frame.querySelector('[data-media-toggle]'), error: frame.querySelector('.card-preview-error,.portfolio-media-error'),
         hovered: false, focused: false, manual: false, userPaused: false, denied: false, failed: false,
         wanted: false, pending: null, version: 0, stamp: 0 };
@@ -211,7 +216,9 @@
       const headerBottom = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0);
       const metrics = new Map(states.map(state => [state, geometry(state, headerBottom)]));
       const visibleCards = states.filter(state => state.card && metrics.get(state).ratio >= .5);
-      let candidates = touch.matches ? visibleCards : visibleCards.filter(state => state.hovered || state.focused || state.manual);
+      let candidates = visibleCards.filter(state => touch.matches
+        ? !state.hoverOnly || state.manual
+        : state.hovered || state.focused || state.manual);
       if (touch.matches) {
         const manual = candidates.filter(state => state.manual && !state.userPaused);
         if (manual.length) candidates = manual.sort((a, b) => b.stamp - a.stamp);
