@@ -146,7 +146,7 @@
       internship: {
         image:practices.internship.publicArt, width:460, height:215,
         alt:'Official Swords of Legends cover art from Steam',
-        contribution:'I built a hit-reaction tool for QA, implemented a poison mechanic, fixed shop equipment previews, and prototyped progression UI.'
+        contribution:'I studied combat, shop, and map loading in depth. I traced attack timing, mapped equipment data for shop previews, and followed saved data through world restoration.'
       }
     };
     const routeFor = id => (practices[id] ? 'practice/' : 'project/') + id;
@@ -158,7 +158,7 @@
         window.PortfolioMedia.cardMedia(p, { image:content.image, alt:content.alt, href:'#' + routeFor(id), className:'work-art', width:content.width, height:content.height }) +
         '<a class="work-copy whole-card-link" id="work-' + id + '" href="#' + routeFor(id) + '" aria-label="Explore ' + escape(titleFor(id)) + '"><p class="work-meta">' + escape(meta) + '</p><h3>' + escape(titleFor(id)) + '</h3>' +
         (content.summary ? '<p>' + escape(content.summary) + '</p>' : '') +
-        '<div class="work-contribution"><h4>My work</h4><p>' + escape(content.contribution) + '</p></div>' +
+        '<div class="work-contribution"><h4>' + (practices[id] ? 'Systems I studied' : 'My work') + '</h4><p>' + escape(content.contribution) + '</p></div>' +
         '<span class="work-link">Explore ' + (practices[id] ? 'the internship' : 'the project') + icon('arrow-up-right') + '</span>' +
         (practices[id] ? '<p class="work-source">Official Steam cover art · Aurogon Shanghai</p>' : '') +
         '</a></article>';
