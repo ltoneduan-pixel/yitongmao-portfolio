@@ -368,7 +368,7 @@ const projects = {
 // One ordered source for navigation, ownership, the main flow, and next-work links.
 const portfolioSections = [
   {id:'internship',label:'Internship',works:['internship'],legacy:['archive/internship'],
-    introduction:'I am a systems design intern on **Swords of Legends**, a **large-scale single-player action game**.'},
+    introduction:'I am a systems design intern on **Swords of Legends**, an **AAA single-player action game**.'},
   {id:'story',label:'Story',works:['bestfriend'],legacy:['skill','skill/storytelling','selected','selected/01','archive/normal']},
   {id:'system',label:'System',works:['mars'],legacy:['skill/systems','selected/02'],method:{
     paragraphs:[
