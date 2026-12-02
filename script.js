@@ -398,6 +398,15 @@ const practices = {
     "steamUrl": "https://store.steampowered.com/app/4729320/",
     "officialWebsite": "https://www.swordsoflegends.com/",
     "publicArt": "practice/swords-of-legends-steam-header.jpg",
+    "publicScreens": [
+      {"image":"practice/gujian-burning-road.webp","caption":"Swordsmen approach a towering creature on a burning road."},
+      {"image":"practice/gujian-bamboo-duel.webp","caption":"A swordsman faces a floating opponent in a bamboo forest."},
+      {"image":"practice/gujian-moonlit-ruins.webp","caption":"Two stone pillars rise above blue-lit ruins."},
+      {"image":"practice/gujian-lotus-pond.webp","caption":"A figure rides a small raft across a lotus pond."},
+      {"image":"practice/gujian-golden-combat.webp","caption":"Arcs of golden light surround a fighter in a wooden arena."},
+      {"image":"practice/gujian-flame-creature.webp","caption":"A swordsman draws his blade against a creature wreathed in flame."},
+      {"image":"practice/gujian-temple-path.webp","caption":"A traveler approaches a temple beneath an orange sky."}
+    ],
     "tones": [
       "practice-cover",
       "practice-paper",
@@ -408,22 +417,22 @@ const practices = {
       "id": "overview",
       "label": "The internship",
       "title": "Swords of Legends",
-      "subtitle": "Gameplay fixes, interface prototypes, independent system research, and a QA tool shaped by the people who used it.",
+      "subtitle": "Combat features, shop data fixes, and progression UI prototypes.",
       "summaryLabel": "Work, learning & collaboration",
       "skills": [
         {
-          "title": "Work delivered",
-          "description": "Designed an efficient hit-reaction tool for QA. Fixed the shop equipment preview, built artifact and ability UI prototypes, designed the Bagua Mirror UI, and implemented a toxic-blood effect.",
+          "title": "Combat, shop & character systems",
+          "description": "Attack data, slot-specific shop previews, and character progression.",
           "chapter": "systems"
         },
         {
           "title": "How I learned the systems",
-          "description": "I followed questions from each task through **data, saves, loading, and combat logic**, then compared what I found with my own Dark Souls III study.",
+          "description": "How I traced saves and map loading, including a personal Dark Souls III study.",
           "chapter": "learning"
         },
         {
           "title": "Collaboration & tools",
-          "description": "I adapted as the team expanded from **UGS toward text-based assets and GitHub**, and shaped a QA test tool through ongoing feedback.",
+          "description": "How QA feedback shaped a tool for repeatable hit-reaction tests.",
           "chapter": "qa-tool"
         }
       ],
@@ -435,47 +444,39 @@ const practices = {
     "sections": [
       {
         "id": "systems",
-        "label": "Work delivered",
-        "title": "Work I",
-        "accent": "delivered.",
-        "subtitle": "Specific fixes, prototypes, interface work, and one gameplay feature from my internship.",
-        "evidence": [
+        "label": "Systems work",
+        "title": "Combat, shop & character systems",
+        "systemGroups": [
           {
-            "title": "Design efficient hit-reaction tool for QA",
-            "paragraphs": [
-              "I designed the test menu around QA’s workflow: run repeatable hit reactions in place, use quick loops, and switch cameras while comparing directions."
+            "title": "Combat system",
+            "learning": [
+              "I traced player and enemy actions from **behaviour** into two attack paths. Melee reads **atk_param** and checks both combatants’ states before **atk** drives the animation. Ranged reads **bullet** for appearance, particles, and child projectiles, then uses the same **atk** flow."
+            ],
+            "work": [
+              {"title":"Designed a hit-reaction tool for QA","detail":"Repeatable tests in place, quick firing loops, and camera switching."},
+              {"title":"Designed the Bagua Mirror combat UI"},
+              {"title":"Implemented toxic blood and poison pools","detail":"Deals damage on impact and leaves a poison pool. The team adopted the feature."}
             ]
           },
           {
-            "title": "Fixed the shop equipment preview",
-            "paragraphs": [
-              "I fixed the equipment preview in the shop. Following the issue into the data and UI layers also showed me where the displayed item information came from."
+            "title": "Shop system",
+            "learning": [
+              "I traced a data mismatch: runtime equipment records have a slot field that static item records lack."
+            ],
+            "work": [
+              {"title":"Fixed slot-specific equipment previews","detail":"Converted static item data into the runtime format the preview expects."}
             ]
           },
           {
-            "title": "Built artifact upgrade and ability detail prototypes",
-            "paragraphs": [
-              "I made UI prototypes for the artifact upgrade system and the ability details page, learning how each screen needed to present the feature it supported."
-            ]
-          },
-          {
-            "title": "Designed the Bagua Mirror special UI",
-            "paragraphs": [
-              "I studied the artifact’s combat behaviour before designing its interface, so the UI could make its role in the combat loop clear to players."
-            ]
-          },
-          {
-            "title": "Implemented toxic blood and poison pools",
-            "paragraphs": [
-              "I added a feature in which poisoned enemies spray toxic blood, damaging enemies on impact and leaving a poison pool on the ground. The team adopted the feature."
+            "title": "Character system",
+            "learning": [
+              "I studied how allocating points changes character attributes."
+            ],
+            "work": [
+              {"title":"Built UI prototypes for artifact upgrades and ability details"}
             ]
           }
-        ],
-        "takeaway": {
-          "label": "What I learnt",
-          "key": "Make the mechanic clear to the player.",
-          "text": "Working on the Bagua Mirror UI taught me to understand a feature’s role in the combat loop before deciding how the interface should explain it."
-        }
+        ]
       },
       {
         "id": "learning",

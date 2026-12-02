@@ -141,18 +141,46 @@
     };
     const practiceIdentity = () => `<dl class="skill-identity" aria-label="Internship details"><div><dt>Company</dt><dd>${escape(project.company)}</dd></div><div><dt>Position</dt><dd>${escape(project.position)}</dd></div><div><dt>Project / Steam</dt><dd><a href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(project.team)} on Steam (opens in a new tab)">${escape(project.team)} ${icon('arrow-up-right')}</a></dd></div></dl>`;
     const practiceOverview = () => `<div class="chapter-shell gujian-overview">
+      <div class="gujian-cover">
+        <header class="gujian-introduction">
+          <p class="gujian-eyebrow">Systems design internship</p>
+          <h1 id="case-title" tabindex="-1">${escape(project.overview.title)}</h1>
+          <p>${escape(project.overview.subtitle)}</p>
+          <button type="button" class="gujian-gallery-link" data-gujian-gallery>View screenshots</button>
+        </header>
+        ${media(project.publicScreens[0].image, project.publicScreens[0].caption, true)}
+      </div>
       ${practiceIdentity()}
-      <header class="gujian-introduction"><p class="gujian-eyebrow">Professional practice / Swords of Legends</p><h1 id="case-title" tabindex="-1">${escape(project.overview.title)}</h1><p>${escape(project.overview.subtitle)}</p><figure class="gujian-public-art"><img src="assets/${escape(project.publicArt)}" alt="Official Swords of Legends promotional artwork with the game title and a character" width="460" height="215"><figcaption>Official Steam promotional artwork</figcaption></figure><a class="gujian-steam-cta" href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer">View Swords of Legends on Steam ${icon('arrow-up-right')}</a></header>
-      <section class="gujian-skill-summary" aria-labelledby="gujian-skills-title"><h2 id="gujian-skills-title" class="skill-section-label">${escape(project.overview.summaryLabel)}</h2><ol>${project.overview.skills.map((skill,i) => `<li><a href="#${route(skill.chapter)}"><span>${pad(i+1)}</span><div><h3>${escape(skill.title)}</h3><p>${practiceText(skill.description)}</p></div>${icon('arrow-up-right')}</a></li>`).join('')}</ol></section>
+      <section class="gujian-skill-summary" aria-labelledby="gujian-skills-title">
+        <h2 id="gujian-skills-title">${escape(project.overview.summaryLabel)}</h2>
+        <ul>${project.overview.skills.map(skill => `<li><a href="#${route(skill.chapter)}"><h3>${escape(skill.title)}</h3><p>${practiceText(skill.description)}</p></a></li>`).join('')}</ul>
+      </section>
+      <section class="gujian-gallery" aria-labelledby="gujian-gallery-title">
+        <header class="gujian-gallery-heading">
+          <h2 id="gujian-gallery-title" tabindex="-1">Official game screenshots</h2>
+          <a href="${escape(project.steamUrl)}" target="_blank" rel="noopener noreferrer">Aurogon Shanghai on Steam</a>
+        </header>
+        <div class="gujian-gallery-grid">${project.publicScreens.slice(1).map(shot =>
+          media(shot.image, shot.caption)).join('')}</div>
+      </section>
       <aside class="gujian-confidentiality"><p class="skill-section-label">${escape(project.overview.confidentiality.title)}</p><p>${escape(project.overview.confidentiality.text)}</p></aside>
     </div>`;
+    const practiceSystems = groups => `<div class="practice-systems">${groups.map(group => `
+      <section class="practice-system">
+        <h3>${escape(group.title)}</h3>
+        <div class="skill-prose">
+          ${group.learning.map(paragraph => `<p>${practiceText(paragraph)}</p>`).join('')}
+          <h4>Work delivered</h4>
+          <ul>${group.work.map(item => `<li><strong>${escape(item.title)}</strong>${item.detail ? `<p>${practiceText(item.detail)}</p>` : ''}</li>`).join('')}</ul>
+        </div>
+      </section>`).join('')}</div>`;
     const practiceChapter = (c, i) => {
       return `<div class="chapter-shell skill-page skill-page-${escape(c.id)}${c.research || c.iteration || c.workflowComparison ? ' skill-with-aside' : ''}">
-        <header class="skill-intro"><p class="skill-kicker"><span>${pad(i)}</span> / Swords of Legends · Internship</p><h2 id="heading-${escape(c.id)}" tabindex="-1">${escape(c.title)} <span>${escape(c.accent)}</span></h2><p class="skill-subtitle">${escape(c.subtitle)}</p></header>
-        <div class="skill-evidence"><p class="skill-section-label">${c.id === 'systems' ? 'Work delivered' : c.id === 'learning' ? 'How I investigated' : 'What changed through QA feedback'}</p>${c.evidence.map((item, index) => `<section class="skill-example"><h3><span class="skill-example-number">${pad(index + 1)}</span>${escape(item.title)}</h3><div class="skill-prose">${item.paragraphs.map(paragraph => `<p>${practiceText(paragraph)}</p>`).join('')}</div></section>`).join('')}</div>
+        <header class="skill-intro"><p class="skill-kicker"><span>${pad(i)}</span> / Swords of Legends · Internship</p><h2 id="heading-${escape(c.id)}" tabindex="-1">${escape(c.title)}${c.accent ? ` <span>${escape(c.accent)}</span>` : ''}</h2>${c.subtitle ? `<p class="skill-subtitle">${escape(c.subtitle)}</p>` : ''}</header>
+        ${c.systemGroups ? practiceSystems(c.systemGroups) : `<div class="skill-evidence"><p class="skill-section-label">${c.id === 'learning' ? 'How I investigated' : 'What changed through QA feedback'}</p>${c.evidence.map((item, index) => `<section class="skill-example"><h3><span class="skill-example-number">${pad(index + 1)}</span>${escape(item.title)}</h3><div class="skill-prose">${item.paragraphs.map(paragraph => `<p>${practiceText(paragraph)}</p>`).join('')}</div></section>`).join('')}</div>`}
         ${c.research ? `<figure class="skill-research"><div class="skill-research-heading"><h3>${escape(c.research.title)}</h3><span>Personal research</span></div>${media(c.research.image,c.research.alt,true)}<figcaption>${escape(c.research.caption)}<span>Click the diagram to enlarge · Use + to inspect details</span>${c.research.tool ? `<span class="research-tool-link">${external(c.research.tool.url, c.research.tool.label)}</span>` : ''}</figcaption></figure>` : ''}
         ${c.workflowComparison ? `<aside class="skill-workflow-comparison" aria-label="Initial and revised QA workflows"><p class="skill-section-label">The testing workflow</p><div class="skill-workflow-grid"><section class="skill-workflow-before"><p class="skill-step-label">${escape(c.workflowComparison.beforeTitle)}</p><ul>${c.workflowComparison.before.map(step => `<li>${escape(step)}</li>`).join('')}</ul></section><section class="skill-workflow-after"><p class="skill-step-label">${escape(c.workflowComparison.afterTitle)}</p><ul>${c.workflowComparison.after.map(step => `<li>${escape(step)}</li>`).join('')}</ul></section></div><p class="skill-workflow-estimate">${escape(c.workflowComparison.estimate)}</p><p class="skill-workflow-estimate-note">${escape(c.workflowComparison.estimateNote)}</p></aside>` : ''}
-        <footer class="skill-takeaway"><p class="skill-section-label">${escape(c.takeaway.label)}</p><div><strong>${escape(c.takeaway.key)}</strong><p>${practiceText(c.takeaway.text)}</p></div></footer>${i === chapters.length - 1 ? nextLink : ""}
+        ${c.takeaway ? `<footer class="skill-takeaway"><p class="skill-section-label">${escape(c.takeaway.label)}</p><div><strong>${escape(c.takeaway.key)}</strong><p>${practiceText(c.takeaway.text)}</p></div></footer>` : ''}${i === chapters.length - 1 ? nextLink : ''}
       </div>`;
     };
     const overview = () => `<div class="chapter-shell chapter-overview${highlights ? ' highlight-overview' : ''}"><header><p class="eyebrow">${escape(project.type)}${project.selected ? ` / Selected ${escape(project.selected)}` : ` / ${escape(project.theme)}`}</p><h1 id="case-title" tabindex="-1">${escape(project.title)}</h1><p class="chapter-deck">${escape(project.deck)}</p>${highlights && videos.length ? `<div class="overview-video-link">${videos.map(video => external(video.url, video.label || 'Watch video')).join('')}</div>` : ''}</header>${facts()}${project.aiArtDisclosure ? `<p class="graycanvas-ai-disclosure">${escape(project.aiArtDisclosure)}</p>` : ''}${highlights ? `<div class="case-opening-media">${openingMedia()}</div>` : figure({image:project.hero,imageAlt:project.heroAlt,caption:project.caption})}</div>`;
@@ -208,6 +236,12 @@
     let restoreFrame = 0;
     const controller = new AbortController();
     const signal = controller.signal;
+    root.querySelector('[data-gujian-gallery]')?.addEventListener('click', () => {
+      const heading = root.querySelector('#gujian-gallery-title');
+      cancelRestore();
+      heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+      heading.focus({ preventScroll: true });
+    }, { signal });
     const stopFilm = bindFilmPreview(root.querySelector('a.film-preview'), project, signal);
     const localMedia = !practice ? window.PortfolioMedia.bind(root, { signal }) : null;
     const stopVideos = () => { stopFilm(); localMedia?.pauseAll(); };

@@ -145,8 +145,8 @@
       },
       internship: {
         image:practices.internship.publicArt, width:460, height:215,
-        alt:'Official Swords of Legends promotional artwork',
-        contribution:'I designed an efficient hit-reaction tool for QA, fixed the shop equipment preview, built artifact and ability UI prototypes, designed the Bagua Mirror UI, and implemented a toxic-blood effect.'
+        alt:'Official Swords of Legends cover art from Steam',
+        contribution:'I built a hit-reaction tool for QA, implemented a poison mechanic, fixed shop equipment previews, and prototyped progression UI.'
       }
     };
     const routeFor = id => (practices[id] ? 'practice/' : 'project/') + id;
@@ -160,7 +160,7 @@
         (content.summary ? '<p>' + escape(content.summary) + '</p>' : '') +
         '<div class="work-contribution"><h4>My work</h4><p>' + escape(content.contribution) + '</p></div>' +
         '<span class="work-link">Explore ' + (practices[id] ? 'the internship' : 'the project') + icon('arrow-up-right') + '</span>' +
-        (practices[id] ? '<p class="work-source">Official Steam artwork · Work in progress</p>' : '') +
+        (practices[id] ? '<p class="work-source">Official Steam cover art · Aurogon Shanghai</p>' : '') +
         '</a></article>';
     };
     const timeline = ids => '<ol class="jam-timeline" aria-label="Game jams, newest first">' + ids.map((id,index) => {

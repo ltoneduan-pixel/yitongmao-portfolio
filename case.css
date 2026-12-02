@@ -20,7 +20,7 @@
 .case-project-internship .tone-practice-ink { --practice-bg: #241e18; --practice-ink: #f5ecd9; --practice-muted: #c2b39d; --practice-line: #635342; --practice-accent: #e2b777; }
 .case-project-internship .tone-practice-sand { --practice-bg: #e8deca; --practice-ink: #302821; --practice-muted: #706454; --practice-line: #c1af93; --practice-accent: #993d32; }
 .case-project-internship .chapter-screen { background: linear-gradient(100deg,#f1ead9f0,#f1ead9d4), url('assets/practice/swords-of-legends-steam-background.jpg') center / cover; color: var(--practice-ink); }
-.case-project-internship .tone-practice-cover { background: linear-gradient(110deg,#f1ead9d9,#f1ead98f), url('assets/practice/swords-of-legends-steam-background.jpg') center / cover; }
+.case-project-internship .tone-practice-cover { background: var(--practice-bg); }
 .case-project-internship .tone-practice-ink { background: linear-gradient(95deg,#241e18fa 15%,#241e18ed 70%,#241e18d9), url('assets/practice/swords-of-legends-steam-background.jpg') center / cover; }
 .case-project-internship .tone-practice-sand { background: linear-gradient(105deg,#e8decaf5,#e8decacc), url('assets/practice/swords-of-legends-steam-background.jpg') right center / cover; }
 .case-project-internship .reader-topbar { border-color: var(--practice-line); }
@@ -35,38 +35,36 @@
 .gujian-source-note { font-size: 9px; line-height: 1.6; color: var(--practice-muted); border-top: 1px solid var(--practice-line); margin-top: 26px; padding-top: 15px; }
 .gujian-source-note a { display: inline-flex; gap: 5px; align-items: center; }
 .gujian-source-note svg { width: 12px; height: 12px; }
-.case-project-internship .chapter-shell.gujian-overview { width: calc(100% - 64px); max-width: 1120px; height: auto; min-height: 100%; padding: 26px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px 55px; align-content: center; }
-.gujian-introduction { min-width: 0; }
-.gujian-eyebrow { font-size: 10px; text-transform: uppercase; color: var(--practice-accent); letter-spacing: .1em; margin-bottom: 10px; }
-.case-project-internship .gujian-introduction h1 { font: 52px/1.05 var(--serif); letter-spacing: -.025em; }
-.gujian-introduction>p:not(.gujian-eyebrow) { font-size: 13px; line-height: 1.6; color: var(--practice-muted); margin-top: 12px; max-width: 410px; }
-.gujian-public-art { margin-top: 19px; width: 100%; max-width: 460px; }
-.gujian-public-art>img { width: 100%; height: auto; object-fit: contain; border: 1px solid #ad94733b; }
-.gujian-public-art figcaption { margin-top: 7px; font-size: 9px; color: var(--practice-muted); }
-.gujian-public-art figcaption a { display: inline-flex; align-items: center; gap: 3px; color: var(--practice-accent); }
-.gujian-public-art figcaption svg { width: 10px; height: 10px; }
-.gujian-steam-cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 13px; padding: 12px 17px; background: var(--practice-accent); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; }
-.gujian-steam-cta svg { width: 17px; height: 17px; transition: transform var(--ease); }
-.gujian-steam-cta:hover svg { transform: translate(3px,-3px); }
-.gujian-steam-cta:focus-visible { outline-color: var(--practice-accent); outline-offset: 4px; }
-.gujian-skill-summary { align-self: center; }
-.case-project-internship .gujian-skill-summary h2 { font: 600 10px/1.5 var(--sans); letter-spacing: .08em; }
-.gujian-skill-summary ol { list-style: none; padding: 0; margin: 0; }
-.gujian-skill-summary li { border-top: 1px solid var(--practice-line); }
-.gujian-skill-summary li:last-child { border-bottom: 1px solid var(--practice-line); }
-.gujian-skill-summary a { display: grid; grid-template-columns: 28px minmax(0,1fr) 17px; gap: 13px; padding: 25px 0; align-items: start; }
-.gujian-skill-summary a>span { color: var(--practice-accent); font: 21px/1.25 var(--serif); }
-.gujian-skill-summary h3 { font: 31px/1.15 var(--serif); }
-.gujian-skill-summary li p { color: var(--practice-muted); font-size: 11px; margin-top: 9px; }
-.gujian-skill-summary a>svg { color: var(--practice-accent); width: 17px; height: 17px; margin-top: 5px; }
-.gujian-skill-summary a:hover h3 { color: var(--practice-accent); }
+.case-project-internship .chapter-shell.gujian-overview { width: calc(100% - 64px); max-width: 1120px; height: auto; min-height: 100%; padding: 26px 0 36px; display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; align-content: start; }
+.gujian-cover { display: grid; grid-template-columns: minmax(0,.62fr) minmax(0,1fr); background: #261f19; color: #faf1df; border-radius: 5px; }
+.gujian-introduction { align-self: center; padding: clamp(20px,3vw,42px); min-width: 0; }
+.gujian-eyebrow { font-size: .875rem; color: #e5b98b; margin-bottom: 14px; }
+.case-project-internship .gujian-introduction h1 { font: 400 clamp(2.25rem,4.3vw,4.25rem)/1.02 var(--serif); letter-spacing: -.025em; }
+.gujian-introduction>p:not(.gujian-eyebrow) { color: #eadcc6; font-size: 1rem; line-height: 1.6; margin-top: 16px; }
+.gujian-gallery-link { padding: 0; min-height: 44px; margin-top: 8px; background: none; color: #f3cf9d; font-size: .875rem; text-decoration: underline; text-underline-offset: .22em; }
+.gujian-gallery-link:hover { color: #fff4e4; }
+.gujian-cover>.media-button { height: 100%; border-radius: 0 5px 5px 0; }
+.gujian-cover>.media-button img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
+.case-project-internship .gujian-skill-summary h2,.case-project-internship .gujian-gallery h2 { font: 400 clamp(1.6rem,3vw,2.25rem)/1.15 var(--serif); letter-spacing: -.015em; }
+.gujian-skill-summary ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; padding: 0; margin: 14px 0 0; }
+.gujian-skill-summary a { display: block; height: 100%; padding: 17px; background: #fcf7eb; border: 1px solid var(--practice-line); border-radius: 4px; }
+.gujian-skill-summary a:hover,.gujian-skill-summary a:focus-visible { border-color: var(--practice-accent); }
+.gujian-skill-summary h3 { font: 400 1.3rem/1.2 var(--serif); text-decoration: underline; text-underline-offset: .16em; text-decoration-color: var(--practice-accent); }
+.gujian-skill-summary li p { color: var(--practice-muted); font-size: 1rem; line-height: 1.55; margin-top: 9px; }
+.gujian-gallery { border-top: 1px solid var(--practice-line); padding-top: 22px; }
+.gujian-gallery-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 14px; }
+.gujian-gallery-heading h2 { scroll-margin-top: 16px; }
+.gujian-gallery-heading a { color: var(--practice-accent); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+.gujian-gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.gujian-gallery-grid .media-button { border-radius: 4px; background: #261f19; }
+.gujian-gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: inherit; }
+.gujian-cover .expand-icon,.gujian-gallery .expand-icon { opacity: 1; }
+.gujian-cover .media-button:focus-visible,.gujian-gallery .media-button:focus-visible { outline: 3px solid var(--practice-accent); outline-offset: 3px; }
 .gujian-confidentiality { grid-column: 1/-1; border-top: 1px solid var(--practice-line); padding-top: 15px; display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 25px; align-items: baseline; }
 .gujian-confidentiality .skill-section-label { color: var(--practice-accent); margin: 0; }
 .gujian-confidentiality>p:last-child { font-size: 12px; color: var(--practice-ink); line-height: 1.65; max-width: 760px; }
 /* Readable internship stories with emphasis inside complete sentences. */
 .practice-emphasis { color: var(--practice-accent); font-weight: 600; }
-.gujian-skill-summary li p { font-size: 13px; line-height: 1.65; }
-.gujian-skill-summary a { padding-block: 21px; }
 .skill-identity { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 0 0 6px; padding-bottom: 18px; border-bottom: 1px solid var(--practice-line); font-size: 12px; }
 .skill-identity dt { font-size: 9px; letter-spacing: .09em; text-transform: uppercase; color: var(--practice-muted); margin-bottom: 5px; }
 .skill-identity dd { margin: 0; }
@@ -83,6 +81,14 @@
 .skill-subtitle { max-width: 760px; font-size: 15px; line-height: 1.7; margin-top: 13px; color: var(--practice-muted); }
 .skill-section-label { font: 600 10px/1.5 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--practice-muted); margin-bottom: 12px; }
 .skill-evidence { min-width: 0; }
+.practice-systems { display: grid; gap: 18px; }
+.practice-system { display: grid; grid-template-columns: minmax(0,.28fr) minmax(0,1fr); align-items: start; gap: 18px 28px; padding: clamp(18px,2.5vw,30px); background: #fcf7eb; border: 1px solid var(--practice-line); border-radius: 4px; }
+.practice-system h3 { color: var(--practice-accent); font: 400 clamp(1.5rem,2.6vw,2rem)/1.15 var(--serif); }
+.practice-system .skill-prose { font-size: 1rem; line-height: 1.65; }
+.practice-system h4 { font: 600 .875rem/1.4 var(--sans); color: var(--practice-accent); margin: 18px 0 8px; }
+.practice-system ul { margin: 0; padding-inline-start: 1.25em; }
+.practice-system li+li { margin-top: 9px; }
+.practice-system li p { color: var(--practice-muted); }
 .skill-example + .skill-example { margin-top: 25px; padding-top: 23px; border-top: 1px solid var(--practice-line); }
 .skill-example h3 { font: 600 18px/1.4 var(--sans); letter-spacing: -.015em; margin-bottom: 10px; }
 .skill-example-number { font-size: 10px; font-weight: 500; color: var(--practice-accent); margin-right: 10px; vertical-align: middle; }
@@ -116,18 +122,13 @@
 .skill-comparison h3+p { font-size: 13px; color: var(--practice-muted); line-height: 1.7; margin-top: 8px; }
 .skill-change-arrow { display: block; color: var(--practice-accent); font-size: 23px; margin-top: 15px; line-height: 1; }
 @media (min-width:1200px) and (max-height:820px) {
-  .case-project-internship .chapter-shell.gujian-overview { padding-block: 20px; gap: 20px 40px; }
-  .gujian-public-art { max-width: 345px; margin-top: 14px; }
-  .case-project-internship .gujian-introduction h1 { font-size: 44px; }
-  .gujian-skill-summary a { padding-block: 17px; }
+  .case-project-internship .chapter-shell.gujian-overview { padding-top: 20px; gap: 24px; }
 }
 @media (max-width:1200px) and (min-width:701px) {
   .case-project-internship .chapter-shell.skill-page { width: calc(100% - 48px); gap: 25px; }
   .case-project-internship .chapter-shell.skill-with-aside { grid-template-columns: minmax(0,1fr) minmax(190px,.52fr); }
   .skill-page-learning .skill-example { grid-template-columns: minmax(0,.3fr) minmax(0,1fr); gap: 22px; }
   .case-project-internship .chapter-shell.gujian-overview { gap: 24px; width: calc(100% - 48px); }
-  .gujian-skill-summary h3 { font-size: 27px; }
-  .gujian-skill-summary a { gap: 8px; }
   .gujian-confidentiality { grid-template-columns: 130px minmax(0,1fr); gap: 20px; }
 }
 @media (max-width:1000px) {
@@ -140,6 +141,7 @@
   .skill-change-arrow { display: none; }
 }
 @media (max-width:700px) {
+  .practice-system { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .case-project-internship .chapter-shell.skill-page { width: calc(100% - 40px); padding: 24px 0 32px; gap: 24px; }
   .skill-identity { grid-template-columns: 1fr 1.2fr; gap: 11px 16px; padding-bottom: 14px; margin: 0; font-size: 11px; }
   .skill-identity>div:last-child { grid-column: 1/-1; display: flex; gap: 16px; align-items: baseline; }
@@ -158,11 +160,10 @@
   .skill-comparison section+section { padding-left: 16px; }
   .skill-quantity { font-size: 52px; }
   .skill-research .media-button img { height: 340px; }
-  .case-project-internship .chapter-shell.gujian-overview { grid-template-columns: minmax(0,1fr); width: calc(100% - 40px); padding: 24px 0 30px; gap: 25px; align-content: start; }
-  .case-project-internship .gujian-introduction h1 { font-size: 43px; }
-  .gujian-public-art { margin-top: 14px; }
-  .gujian-skill-summary a { padding-block: 18px; gap: 10px; }
-  .gujian-skill-summary h3 { font-size: 29px; }
+  .case-project-internship .chapter-shell.gujian-overview { width: calc(100% - 32px); padding: 18px 0 30px; gap: 24px; }
+  .gujian-cover,.gujian-skill-summary ul { grid-template-columns: minmax(0,1fr); }
+  .gujian-cover>.media-button { border-radius: 0 0 5px 5px; }
+  .gujian-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .gujian-confidentiality { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .gujian-confidentiality>p:last-child { font-size: 13px; }
 }
@@ -332,7 +333,6 @@ body.case-mode[data-case-project="graycanvas"] .brand span { color: var(--case-a
   .skill-workflow-comparison { grid-column: 1; grid-row: auto; width: 100%; max-width: none; }
 }
 @media (max-width:700px) {
-  .gujian-steam-cta { display: flex; width: fit-content; max-width: 100%; font-size: 12px; }
   .skill-workflow-comparison { padding: 15px; }
   .skill-workflow-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .skill-workflow-grid section { padding: 13px; }
