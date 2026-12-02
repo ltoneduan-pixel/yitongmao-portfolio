@@ -203,6 +203,8 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let enabled = false, active = 'home', frame = 0, restoring = false, revision = 0, lastScroll = -1;
     const headerHeight = () => document.querySelector('.site-header').getBoundingClientRect().height;
+    const panelFor = route => panels.find(panel => panel.dataset.portfolioSection === route) || panels[0];
+    const panelTop = panel => panel === panels[0] ? 0 : window.scrollY + panel.getBoundingClientRect().top - headerHeight();
     const mark = (id, notify = true) => {
       document.querySelectorAll('[data-nav]').forEach(link => {
         if (link.dataset.nav === id) link.setAttribute('aria-current','location');
@@ -240,18 +242,18 @@
       canonical: route => canonicalRoute(sections,route),
       ownerFor: id => ownerFor(sections,id),
       nextWork: id => nextWork(sections,id),
-      snapshot: () => ({section:active,scroll:window.scrollY}),
+      snapshot: () => ({section:active,offset:window.scrollY - panelTop(panelFor(active))}),
       show(route,state,focus=false) {
         const token = ++revision;
         enabled = true; restoring = true;
         cardMedia.setEnabled(true);
         document.body.classList.add('home-mode');
         mark(route,false);
-        const panel = panels.find(panel => panel.dataset.portfolioSection === route) || panels[0];
+        const panel = panelFor(route);
+        const offset = state?.section === route && Number.isFinite(state.offset) ? state.offset : 0;
         const position = () => {
           if (token !== revision || !enabled) return;
-          const top = Number.isFinite(state?.scroll) ? state.scroll : route === 'home' ? 0 : window.scrollY + panel.getBoundingClientRect().top - headerHeight();
-          window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+          window.scrollTo({top:Math.max(0,panelTop(panel) + offset),behavior:'instant'});
           lastScroll = window.scrollY;
           if (focus) panel.querySelector('h1,h2')?.focus({preventScroll:true});
         };
@@ -263,7 +265,7 @@
         });
       },
       hide() { enabled=false; restoring=false; revision++; cardMedia.setEnabled(false); document.body.classList.remove('home-mode'); },
-      focus() { (panels.find(panel => panel.dataset.portfolioSection === active) || panels[0]).querySelector('h1,h2')?.focus({preventScroll:true}); }
+      focus() { panelFor(active).querySelector('h1,h2')?.focus({preventScroll:true}); }
     };
   }
   // Project chapters still use these shared gesture helpers.

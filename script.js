@@ -105,7 +105,7 @@ const projects = {
     ]
   },
   mars: {
-    id:'mars',caseLayout:'highlights',title:'Flip the Mars',selected:'03',presentation:'technical',date:'Feb – Jun 2026',shortDate:'2026.02–06',start:'2026-02',end:'2026-06',
+    id:'mars',caseLayout:'highlights',title:'Flip the Mars',selected:'02',presentation:'technical',date:'Feb – Jun 2026',shortDate:'2026.02–06',start:'2026-02',end:'2026-06',
     ownership:'individual',
     type:'VR cooking simulator',engine:'Unity / VR',theme:'VR interaction & data architecture',role:'VR development, information systems & physics interaction',
     summary:'A physical pan toss connects VR cooking with an organised system of food, recipes and orders.',
@@ -134,7 +134,7 @@ const projects = {
     ]
   },
   graycanvas: {
-    id:'graycanvas',caseLayout:'highlights',title:'The Gray Canvas',selected:'02',presentation:'research',date:'2026',
+    id:'graycanvas',caseLayout:'highlights',title:'The Gray Canvas',selected:'03',presentation:'research',date:'2026',
     ownership:'individual',
     type:'Interactive narrative',engine:'Godot',theme:'Research-led storytelling & responsible design',
     role:'Participant interviews, narrative design, interaction design & Godot development',
@@ -144,7 +144,6 @@ const projects = {
     heroAlt:'An interviewer holding a tablet speaks with a person in a white coat',
     caption:'An interactive story about the everyday experiences of people living with PKD.',
     videos:[{label:'Watch project video',url:'https://youtu.be/NGM3BM2bxwI'}],
-    nextWorkLabel:'Professional practice',
     chapterAliases:{film:'overview',intention:'origin',decision:'origin',reflection:'iteration-02',research:'interviews',design:'interactions',production:'interactions',testing:'iteration-01','body-awareness':'interactions','family-context':'interactions'},
     openingMediaGroups:[{
       id:'GRAY-00',title:'The Gray Canvas',hint:'An interactive story reshaped through interviews and testing.',
@@ -368,6 +367,8 @@ const projects = {
 
 // One ordered source for navigation, ownership, the main flow, and next-work links.
 const portfolioSections = [
+  {id:'internship',label:'Internship',works:['internship'],legacy:['archive/internship'],
+    introduction:'I am a systems design intern on **Swords of Legends**, a **large-scale single-player action game**.'},
   {id:'story',label:'Story',works:['bestfriend'],legacy:['skill','skill/storytelling','selected','selected/01','archive/normal']},
   {id:'system',label:'System',works:['mars'],legacy:['skill/systems','selected/02'],method:{
     paragraphs:[
@@ -375,11 +376,9 @@ const portfolioSections = [
       'Coursework in data analysis, dynamic web development, and database management trained me to follow information across contexts. In games, I pay attention to how stored data becomes runtime state and how interfaces pass that state between systems.'
     ],emphasis:['AON','dependencies','stored data','runtime state','interfaces']
   }},
-  {id:'research',label:'Research',works:['graycanvas'],legacy:['skill/research']},
-  {id:'internship',label:'Internship',works:['internship'],legacy:['archive/internship'],
-    introduction:'I am a systems design intern on **Swords of Legends**, a **large-scale single-player action game**.'},
   {id:'collaboration',label:'Collaboration',works:['anchor','mask','collector','alive','cardiac'],legacy:['skill/collaboration','more','archive/jam'],
-    introduction:'I have also taken part in **4** game jams (**2** as team leader) and worked on a **2-month** collaborative project.'}
+    introduction:'I have also taken part in **4** game jams (**2** as team leader) and worked on a **2-month** collaborative project.'},
+  {id:'research',label:'Research',works:['graycanvas'],legacy:['skill/research']}
 ];
 
 const jamOrder = portfolioSections.flatMap(section => section.works).filter(id => projects[id]?.kind === 'jam');
@@ -656,7 +655,7 @@ function renderRoute(route,restore=false,moveFocus=true){
     const label=portfolioSections.find(section=>section.id===owner)?.label||'Portfolio';
     caseReader=reader.create({
       root:views.project,project:p,routePrefix:routeType,
-      nextProject:next?{id:nextId,title:practices[nextId]?.team||next.title,kicker:p.nextWorkLabel||'Next work',route:(practices[nextId]?'practice/':'project/')+nextId}:null,
+      nextProject:next?{id:nextId,title:practices[nextId]?.team||next.title,route:(practices[nextId]?'practice/':'project/')+nextId}:null,
       from:owner,backLabel:'Back to '+label,media,icon,external,
       onChange:chapterRoute=>{
         currentRoute=chapterRoute;
@@ -669,7 +668,7 @@ function renderRoute(route,restore=false,moveFocus=true){
   requestAnimationFrame(()=>{
     if(currentRoute!==route)return;
     if(isHome){
-      const saved=restore?(routeState?.home||{scroll:routeState?.scroll||0}):null;
+      const saved=restore?routeState.home:null;
       home.show(route,saved,moveFocus&&!restore);
     }else{
       window.scrollTo({top:0,behavior:'instant'});
