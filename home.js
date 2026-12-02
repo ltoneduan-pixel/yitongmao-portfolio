@@ -146,7 +146,7 @@
       internship: {
         image:practices.internship.publicArt, width:460, height:215,
         alt:'Official Swords of Legends cover art from Steam',
-        contribution:'I focused on the logic and data flow behind combat, shop, and map loading. I traced attack timing, mapped item data for equipment previews, and followed save data through world restoration.'
+        contribution:'I focused on the logic and data flow behind combat, shop, and map loading. My work included building a hit-reaction tool for QA, fixing shop equipment previews, and implementing a toxic blood mechanic the team adopted.'
       }
     };
     const routeFor = id => (practices[id] ? 'practice/' : 'project/') + id;
