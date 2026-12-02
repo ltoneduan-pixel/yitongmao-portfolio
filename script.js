@@ -77,7 +77,7 @@ const projects = {
     thumb:null,hero:null,heroAlt:'BestFriend gameplay',caption:'Drawn from a friendship. Explored through play.',
     source:'https://www.figma.com/design/xsrGiiljb15n4H3PuFoPfl/Daily-Project?node-id=99-7',
     videos:[{label:'Watch project video',url:'https://youtu.be/ZFhNAW2EAdg'}],
-    cardPreview:{video:'previews/bestfriend-preview.mp4',ratio:'16 / 9'},
+    cardPreview:{video:'previews/bestfriend-preview-21-23.mp4',ratio:'16 / 9'},
     film:{poster:null,preview:null},
     chapterAliases:{film:'overview',intention:'exploration',reflection:'exploration'},
     openingMediaGroups:[{id:'BF-00',title:'Project cover',hint:'A still overview of the story and its original pixel art.',format:'Static cover',ratio:'4 / 3',items:[{image:'bestfriend/bf-cover.png',video:null,imageAlt:'Eric and his friend walking before a purple castle in BestFriend',caption:'BestFriend — Eric and his friend in front of the castle.'}]}],

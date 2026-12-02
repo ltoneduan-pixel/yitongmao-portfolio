@@ -137,7 +137,8 @@
       const frame = video.closest('[data-media-frame],.jam-media-frame');
       const card = video.hasAttribute('data-card-video');
       const hoverOnly = video.hasAttribute('data-hover-preview');
-      return { video, frame, card, hoverOnly, target: card && !hoverOnly ? frame.closest('[data-work]') || frame : frame,
+      const section = card ? frame.closest('[data-portfolio-section]') : null;
+      return { video, frame, card, hoverOnly, section, target: card ? frame.closest('[data-work]') || frame : frame,
         toggle: frame.querySelector('[data-media-toggle]'), error: frame.querySelector('.card-preview-error,.portfolio-media-error'),
         hovered: false, focused: false, manual: false, userPaused: false, denied: false, failed: false,
         wanted: false, pending: null, version: 0, stamp: 0 };
@@ -216,27 +217,33 @@
       const headerBottom = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0);
       const metrics = new Map(states.map(state => [state, geometry(state, headerBottom)]));
       const visibleCards = states.filter(state => state.card && metrics.get(state).ratio >= .5);
+      const mostVisibleFirst = (a, b) => metrics.get(b).area - metrics.get(a).area ||
+        (a === activeCard ? -1 : b === activeCard ? 1 : metrics.get(a).distance - metrics.get(b).distance);
       let candidates = visibleCards.filter(state => touch.matches
         ? !state.hoverOnly || state.manual
         : state.hovered || state.focused || state.manual);
       if (touch.matches) {
         const manual = candidates.filter(state => state.manual && !state.userPaused);
         if (manual.length) candidates = manual.sort((a, b) => b.stamp - a.stamp);
-        else candidates.sort((a, b) => metrics.get(b).area - metrics.get(a).area ||
-          (a === activeCard ? -1 : b === activeCard ? 1 : metrics.get(a).distance - metrics.get(b).distance));
-      } else candidates.sort((a, b) => b.stamp - a.stamp);
+        else candidates.sort(mostVisibleFirst);
+      } else if (candidates.length) candidates.sort((a, b) => b.stamp - a.stamp);
+      else candidates = visibleCards.filter(state => state.section?.matches(':hover')).sort(mostVisibleFirst);
       activeCard = candidates[0] || null;
       for (const state of states) {
         const visible = metrics.get(state).ratio >= (state.card ? .5 : .25);
         const selected = !state.card || state === activeCard;
-        const interaction = !state.card || touch.matches || state.hovered || state.focused || state.manual;
-        if (visible && selected && interaction && !state.userPaused && !state.failed && (state.manual || (!motion.matches && !state.denied))) playState(state);
-        else pauseState(state, state.card && (!visible || !selected || !interaction));
+        if (visible && selected && !state.userPaused && !state.failed && (state.manual || (!motion.matches && !state.denied))) playState(state);
+        else pauseState(state, state.card && (!visible || !selected));
       }
     };
     const refresh = () => {
       if (!destroyed && !scheduled) scheduled = requestAnimationFrame(refreshNow);
     };
+    const refreshOnMouse = event => { if (event.pointerType === 'mouse') refresh(); };
+    for (const section of new Set(states.map(state => state.section).filter(Boolean))) {
+      section.addEventListener('pointerenter', refreshOnMouse, options);
+      section.addEventListener('pointerleave', refreshOnMouse, options);
+    }
     const fail = state => {
       state.failed = true; state.manual = false;
       pauseState(state, true);
