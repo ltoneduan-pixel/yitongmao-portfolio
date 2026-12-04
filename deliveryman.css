@@ -122,6 +122,10 @@ img { display: block; max-width: 100%; height: auto; }
 .delivery-pressures li { padding: 8px 10px; border-left: 2px solid #a0d9ff; background: #11274d; font-size: .9375rem; }
 .delivery-reference img, .delivery-playtest img { width: 100%; margin-top: 12px; border-radius: 3px; }
 .delivery-reference img { aspect-ratio: 16 / 10; object-fit: cover; }
+.delivery-rider-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.delivery-rider-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; }
+.delivery-rider-photos figcaption p { color: var(--text); }
+.delivery-rider-photos figcaption small { font-size: .8125rem; }
 .delivery-section-intro { max-width: 68ch; }
 .delivery-loop {
   display: grid;
@@ -177,7 +181,7 @@ img { display: block; max-width: 100%; height: auto; }
     background-image: linear-gradient(90deg, #0d2041f0, #0d204170), url("assets/deliveryman/trap-shaft.webp");
     background-size: cover;
   }
-  .delivery-gallery, .delivery-inspiration, .delivery-process, .delivery-notes { grid-template-columns: minmax(0, 1fr); }
+  .delivery-gallery, .delivery-inspiration, .delivery-process, .delivery-notes, .delivery-rider-photos { grid-template-columns: minmax(0, 1fr); }
   .delivery-notes > div + div { padding: 17px 0 0; border-top: 1px solid #55739c; border-left: 0; }
   .delivery-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -198,11 +198,9 @@
       backgroundMarkup +
       '<a class="explore-cue" href="#' + sections[0].id + '"><span class="desktop-cue">Scroll to explore</span><span class="touch-cue">Swipe up to explore</span>' + icon('arrow-down') + '</a></section>' +
       sections.map(sectionMarkup).join('') +
-      '<section id="early-work" class="portfolio-section section-early-work" data-portfolio-section="early-work" aria-labelledby="title-early-work">' +
-      '<div class="portfolio-shell"><header class="portfolio-section-heading"><h2 id="title-early-work" tabindex="-1">Early work</h2></header>' +
-      '<article class="portfolio-work"><img class="work-art" src="assets/deliveryman/trap-shaft.webp" alt="A player drops through a trap shaft in Deliveryman" width="994" height="586" loading="lazy">' +
-      '<a class="work-copy whole-card-link" id="work-deliveryman" href="deliveryman.html"><p class="work-meta">Solo project · UEFN</p><h3>Deliveryman</h3>' +
-      '<p>A delivery route becomes a parkour and third-person action course across two levels.</p><span class="work-link">Explore the project</span></a></article></div></section>';
+      '<section id="early-work" class="early-work portfolio-shell" data-portfolio-section="early-work" aria-labelledby="title-early-work">' +
+      '<div><p class="opening-eyebrow">Early work</p><h2 id="title-early-work" tabindex="-1">Deliveryman</h2></div>' +
+      '<a id="work-deliveryman" class="work-link" href="deliveryman.html" aria-label="Explore Deliveryman">Explore the project</a></section>';
     document.querySelector('#main-navigation').innerHTML = sections.map(section => '<a href="#' + section.id + '" data-nav="' + section.id + '">' + section.label + '</a>').join('');
     const cardMedia = window.PortfolioMedia.bind(root, { enabled:false });
     const panels = [...root.querySelectorAll('[data-portfolio-section]')];
