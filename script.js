@@ -588,6 +588,7 @@ const home = window.HomeExperience.create({
 function normaliseRoute(hash){
   const raw=home.canonical(hash.replace(/^#/,'')||'home');
   if(home.isRoute(raw))return raw;
+  if(/^project\/deliveryman(?:\/|$)/.test(raw))return raw;
   if(raw.startsWith('project/')&&projects[raw.split('/')[1]]){
     const [,id,chapter]=raw.split('/');
     const reader=projects[id].kind==='jam'?window.JamExperience:window.CaseExperience;
@@ -631,6 +632,11 @@ function navigate(hash,options={}){
   renderRoute(route,Boolean(options.restoreState),options.focus!==false);
 }
 function renderRoute(route,restore=false,moveFocus=true){
+  if(/^project\/deliveryman(?:\/|$)/.test(route)){
+    const section=route.split('/')[2]==='exploration'?'#level-design':'';
+    location.replace('deliveryman.html'+section);
+    return;
+  }
   const routeState=history.state?.portfolio?history.state:{portfolio:true,scroll:0};
   if(!history.state?.portfolio)history.replaceState(routeState,'','#'+route);
   caseReader?.destroy();caseReader=null;

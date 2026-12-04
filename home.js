@@ -101,6 +101,7 @@
   }
   function canonicalRoute(sections, raw) {
     if (raw === 'journey') return 'home';
+    if (raw === 'selected/deliveryman') return 'early-work';
     const alias = sections.find(section => section.legacy?.includes(raw));
     if (alias) return alias.id;
     if (raw.startsWith('selected/')) return ownerFor(sections, raw.split('/')[1]);
@@ -196,7 +197,12 @@
       '<figure class="opening-portrait"><img class="opening-portrait-image" src="assets/' + escape(avatar.src) + '" alt="' + escape(avatar.alt) + '" width="' + avatar.desktop[0] + '" height="' + avatar.desktop[1] + '"><span class="opening-bird" role="img" aria-label="A toucan perched on a branch"><img src="assets/profile-placeholder.jpg" alt=""></span></figure>' +
       backgroundMarkup +
       '<a class="explore-cue" href="#' + sections[0].id + '"><span class="desktop-cue">Scroll to explore</span><span class="touch-cue">Swipe up to explore</span>' + icon('arrow-down') + '</a></section>' +
-      sections.map(sectionMarkup).join('');
+      sections.map(sectionMarkup).join('') +
+      '<section id="early-work" class="portfolio-section section-early-work" data-portfolio-section="early-work" aria-labelledby="title-early-work">' +
+      '<div class="portfolio-shell"><header class="portfolio-section-heading"><h2 id="title-early-work" tabindex="-1">Early work</h2></header>' +
+      '<article class="portfolio-work"><img class="work-art" src="assets/deliveryman/trap-shaft.webp" alt="A player drops through a trap shaft in Deliveryman" width="994" height="586" loading="lazy">' +
+      '<a class="work-copy whole-card-link" id="work-deliveryman" href="deliveryman.html"><p class="work-meta">Solo project · UEFN</p><h3>Deliveryman</h3>' +
+      '<p>A delivery route becomes a parkour and third-person action course across two levels.</p><span class="work-link">Explore the project</span></a></article></div></section>';
     document.querySelector('#main-navigation').innerHTML = sections.map(section => '<a href="#' + section.id + '" data-nav="' + section.id + '">' + section.label + '</a>').join('');
     const cardMedia = window.PortfolioMedia.bind(root, { enabled:false });
     const panels = [...root.querySelectorAll('[data-portfolio-section]')];
@@ -220,7 +226,7 @@
       for (const panel of panels) {
         if (panel.getBoundingClientRect().top <= headerHeight() + 100) id = panel.dataset.portfolioSection;
       }
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) id = sections.at(-1).id;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) id = 'early-work';
       mark(id);
     };
     window.addEventListener('scroll', () => { if (enabled && !frame) frame = requestAnimationFrame(track); },{passive:true});
@@ -238,7 +244,7 @@
     motion.addEventListener('change',revealAll);
     revealAll();
     return {
-      isRoute: route => route === 'home' || sections.some(section => section.id === route),
+      isRoute: route => route === 'home' || route === 'early-work' || sections.some(section => section.id === route),
       canonical: route => canonicalRoute(sections,route),
       ownerFor: id => ownerFor(sections,id),
       nextWork: id => nextWork(sections,id),

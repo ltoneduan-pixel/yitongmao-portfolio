@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deliveryman, Yitong Mao’s solo UEFN project combining delivery routes, parkour, and third-person action.">
+  <title>Deliveryman — Yitong Mao</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="deliveryman.css">
+</head>
+<body>
+  <a class="delivery-skip" href="#main">Skip to content</a>
+  <header class="delivery-masthead delivery-shell">
+    <a class="delivery-brand" href="./#home" aria-label="Yitong Mao, home">Yitong Mao<span>.</span></a>
+    <a class="delivery-back" href="./#early-work">Back to Early work</a>
+  </header>
+  <main id="main">
+    <header class="delivery-hero">
+      <div class="delivery-shell delivery-hero-copy">
+        <p class="delivery-meta">Solo project · UEFN</p>
+        <h1>Deliveryman</h1>
+        <p>A delivery route becomes a parkour and third-person action course across two levels.</p>
+      </div>
+    </header>
+
+    <div class="delivery-shell">
+      <nav class="delivery-contents" aria-label="On this page">
+        <a href="#final-gameplay">Final gameplay</a>
+        <a href="#inspiration">Inspiration</a>
+        <a href="#gameplay-overview">Gameplay overview</a>
+        <a href="#level-design">Level design</a>
+      </nav>
+
+      <section id="final-gameplay" class="delivery-section" aria-labelledby="delivery-gameplay-title">
+        <div class="delivery-final">
+          <div>
+            <h2 id="delivery-gameplay-title">Final gameplay</h2>
+            <div class="delivery-gallery">
+              <figure>
+                <a href="assets/deliveryman/trap-shaft.webp" target="_blank" rel="noopener" aria-label="Open trap shaft screenshot in a new tab"><img src="assets/deliveryman/trap-shaft.webp" alt="The player drops through a shaft lined with traps" width="994" height="586"></a>
+                <figcaption>Trap shaft</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/deliveryman/corridor-encounter.webp" target="_blank" rel="noopener" aria-label="Open corridor encounter screenshot in a new tab"><img src="assets/deliveryman/corridor-encounter.webp" alt="A third-person encounter in a narrow outdoor corridor" width="992" height="586"></a>
+                <figcaption>Corridor encounter</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/deliveryman/arena-encounter.webp" target="_blank" rel="noopener" aria-label="Open arena encounter screenshot in a new tab"><img src="assets/deliveryman/arena-encounter.webp" alt="The player faces a group of enemies across a wide arena" width="992" height="586"></a>
+                <figcaption>Arena encounter</figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="delivery-notes" aria-label="Reflection and future plans">
+            <div>
+              <h3>Reflection</h3>
+              <p>I learned to test an idea against the engine’s strengths early. Watching first-time players also showed me problems I missed because I already knew the routes.</p>
+            </div>
+            <div>
+              <h3>Future plan</h3>
+              <p>Add a level that connects the prison and palace, and give encounters more variety through different enemy behaviours.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="inspiration" class="delivery-section" aria-labelledby="delivery-inspiration-title">
+        <h2 id="delivery-inspiration-title">Inspiration</h2>
+        <div class="delivery-inspiration">
+          <article class="delivery-panel">
+            <h3>Why delivery?</h3>
+            <p>A courier friend described enjoying the speed of his work and the challenge of difficult roads. That conversation gave me the idea for a delivery game built around fast movement and obstacles.</p>
+          </article>
+          <article class="delivery-panel delivery-pressures">
+            <h3>Pressures on a delivery route</h3>
+            <ul>
+              <li>Difficult terrain</li>
+              <li>Unfamiliar destinations</li>
+              <li>Bad weather</li>
+              <li>Difficult customers</li>
+            </ul>
+          </article>
+          <figure class="delivery-panel delivery-reference">
+            <h3>Movement reference</h3>
+            <img src="assets/deliveryman/mirrors-edge-reference.webp" alt="A first-person rooftop encounter in Mirror’s Edge" width="682" height="556" loading="lazy">
+            <figcaption><cite>Mirror’s Edge</cite> helped me think about keeping the player moving through obstacles and encounters.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="gameplay-overview" class="delivery-section" aria-labelledby="delivery-overview-title">
+        <div class="delivery-overview">
+          <div>
+            <h2 id="delivery-overview-title">Gameplay overview</h2>
+            <p class="delivery-section-intro">Reach the destination quickly by navigating obstacles, picking up supplies, and getting through encounters along the way.</p>
+            <ol class="delivery-loop" aria-label="Core gameplay loop">
+              <li>Run the route</li>
+              <li>Collect supplies</li>
+              <li>Clear the way</li>
+              <li>Deliver the package</li>
+            </ol>
+            <figure class="delivery-route-map">
+              <div class="delivery-crop delivery-map-crop"><img src="assets/deliveryman/level-design-reference.webp" alt="The original annotated level maps showing the prison and palace routes" width="1459" height="1248" loading="lazy"></div>
+              <figcaption>Annotated route maps from the original design board</figcaption>
+            </figure>
+          </div>
+          <div class="delivery-flow" aria-labelledby="delivery-flow-title">
+            <h3 id="delivery-flow-title">Game flowchart</h3>
+            <div class="delivery-routes">
+              <div>
+                <h4>Water jail</h4>
+                <ol>
+                  <li>Sea wreck</li>
+                  <li>Landing strip</li>
+                  <li>Trap section</li>
+                  <li>Prison</li>
+                </ol>
+              </div>
+              <div>
+                <h4>Ancient palace</h4>
+                <ol>
+                  <li>Abandoned moat</li>
+                  <li>Welcome Avenue</li>
+                  <li>Palace</li>
+                  <li>Director’s room</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="level-design" class="delivery-section" aria-labelledby="delivery-level-title">
+        <h2 id="delivery-level-title">Level design</h2>
+        <div class="delivery-process">
+          <article class="delivery-panel">
+            <h3>Whitebox prototype</h3>
+            <div class="delivery-crop delivery-whitebox-crop"><img src="assets/deliveryman/level-design-reference.webp" alt="Six untextured UE5 blockouts of ramps, platforms, and courtyard routes" width="1459" height="1248" loading="lazy"></div>
+            <p>I blocked out a water jail and an ancient palace in UE5, then adapted the routes and Blueprint logic for UEFN.</p>
+          </article>
+          <article class="delivery-panel">
+            <h3>Environment building</h3>
+            <div class="delivery-crop delivery-environment-crop"><img src="assets/deliveryman/level-design-reference.webp" alt="Four editor views of the finished walls, arenas, and trap shaft" width="1459" height="1248" loading="lazy"></div>
+            <p>I chose assets that worked across each level. Simpler wall tiles made it easier to keep the water jail visually consistent.</p>
+          </article>
+          <article class="delivery-panel delivery-playtest">
+            <h3>Test &amp; feedback</h3>
+            <img src="assets/deliveryman/playtest.webp" alt="A playtester tries Deliveryman on a laptop" width="538" height="402" loading="lazy">
+            <p>Roommates who play third-person shooters pointed out evenly spaced enemies, too little cover, and environments that felt alike.</p>
+            <p>I adjusted enemy placement and cover, then gave the two levels distinct looks.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="delivery-shell delivery-footer">
+    <a href="./#early-work">Back to Early work</a>
+    <a href="https://www.figma.com/design/Huxi2vIRyPmGzzXZrasw1W/%E6%AF%9B%E4%B8%80%E5%90%8C%E6%89%80%E6%9C%89%E9%A1%B9%E7%9B%AE?node-id=3-61" target="_blank" rel="noopener noreferrer">Open the original Figma board</a>
+  </footer>
+</body>
+</html>
